@@ -1,0 +1,57 @@
+In part-2 we continue from the basics and learn how to find elements and
+interact with them.
+
+ ---------------------------------------
+ Selenium 4 note:
+ You no longer need to download drivers by hand. With webdriver-manager the
+ right driver is installed automatically:
+
+    from selenium import webdriver
+    from selenium.webdriver.chrome.service import Service
+    from webdriver_manager.chrome import ChromeDriverManager
+
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
+
+ ############# Locators (8 ways to find an element) ###########
+
+    from selenium.webdriver.common.by import By
+
+    By.ID
+    By.NAME
+    By.CLASS_NAME
+    By.TAG_NAME
+    By.LINK_TEXT
+    By.PARTIAL_LINK_TEXT
+    By.CSS_SELECTOR
+    By.XPATH
+
+ ############# Common actions on an element ##################
+
+    element.click()                 # click a button/link
+    element.send_keys("text")       # type into an input
+    element.clear()                 # clear an input
+    element.text                    # read the visible text
+    element.get_attribute("href")   # read an attribute
+
+ ############# Waits (better than time.sleep) ###############
+
+    # implicit wait (applies to all finds)
+    driver.implicitly_wait(10)
+
+    # explicit wait (wait for one condition)
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+
+    WebDriverWait(driver, 10).until(
+        EC.element_to_be_clickable((By.ID, "login-button"))
+    )
+
+ ############# Dropdowns ####################################
+
+    from selenium.webdriver.support.ui import Select
+    Select(element).select_by_visible_text("Option")
+
+ ############# Closing the browser #########################
+
+    driver.close()   # close the current tab
+    driver.quit()    # close the whole browser

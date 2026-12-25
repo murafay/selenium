@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Selenium / test artifacts
+screenshots/
+*.png
+*.log
+geckodriver.log
+chromedriver.log
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
